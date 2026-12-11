@@ -16,7 +16,7 @@ final class CallbackParser implements Parser
 {
     private ?Closure $supports;
 
-    private bool $handled = false;
+    private ?ResultBuilder $attempt = null;
 
     public function __construct(
         private readonly Closure $parse,
@@ -31,15 +31,23 @@ final class CallbackParser implements Parser
             return (bool) ($this->supports)($message, $context);
         }
 
-        // Without a supports() closure, try parsing on a scratch builder
-        $scratch = new ResultBuilder($context->detectedType(), $message->subject());
-        $this->handled = ($this->parse)($message, $context, $scratch) !== false;
+        // Without a supports() closure, run it once on a scratch builder and
+        // keep that outcome for parse()
+        $attempt = new ResultBuilder($context->detectedType(), $message->subject());
+        $this->attempt = ($this->parse)($message, $context, $attempt) !== false ? $attempt : null;
 
-        return $this->handled;
+        return $this->attempt !== null;
     }
 
     public function parse(Message $message, Context $context, ResultBuilder $result): void
     {
+        if ($this->attempt !== null) {
+            $result->replaceWith($this->attempt);
+            $this->attempt = null;
+
+            return;
+        }
+
         ($this->parse)($message, $context, $result);
     }
 }

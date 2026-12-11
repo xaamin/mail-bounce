@@ -105,6 +105,20 @@ final class ResultBuilder
         return $this;
     }
 
+    /**
+     * Takes everything collected by another builder.
+     */
+    public function replaceWith(self $other): self
+    {
+        $this->type = $other->type;
+        $this->subject = $other->subject;
+        $this->recipients = $other->recipients;
+        $this->feedback = $other->feedback;
+        $this->beacons = $other->beacons;
+
+        return $this;
+    }
+
     public function build(StatusCatalog $catalog): Result
     {
         $recipients = [];

@@ -181,6 +181,18 @@ describe('parsers', function () {
             ->and(MailBounce::analyze(email('dsn-postfix-hard'))->recipient())->toBe('nobody@example.net');
     });
 
+    it('runs closures once per message', function () {
+        $calls = 0;
+
+        MailBounce::extend(function (Message $m, Context $c, ResultBuilder $r) use (&$calls) {
+            $calls++;
+            $r->type(MessageType::Bounce)->addRecipient('once@example.net', '5.1.1', Action::Failed);
+        });
+
+        expect(MailBounce::analyze(email('regular'))->recipient())->toBe('once@example.net')
+            ->and($calls)->toBe(1);
+    });
+
     it('places parsers before or after a built-in one', function () {
         $marker = fn (string $email) => function (Message $m, Context $c, ResultBuilder $r) use ($email) {
             $r->addRecipient($email, '5.0.0', Action::Failed);
