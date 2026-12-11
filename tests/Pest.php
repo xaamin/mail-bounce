@@ -15,3 +15,11 @@ function fixtureNames(): array
         glob(__DIR__ . '/Fixtures/emails/*.eml') ?: []
     );
 }
+
+uses()->afterEach(function () {
+    \Xaamin\MailBounce\MailBounce::flush();
+    \Xaamin\MailBounce\Result\Result::flushMacros();
+    \Xaamin\MailBounce\Result\Recipient::flushMacros();
+    \Xaamin\MailBounce\Message\Message::flushMacros();
+    \Xaamin\MailBounce\Detection\Context::flushMacros();
+})->in('Unit');
