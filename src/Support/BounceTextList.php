@@ -4,7 +4,7 @@ namespace Xaamin\MailBounce\Support;
 class BounceTextList
 {
 
-    protected $_values = [
+    protected static $_values = [
         '[45]\d\d[- ]#?([45]\.\d\.\d{1,2})'  => 'x',         # use the code from the regex
         'Diagnostic[- ][Cc]ode: smtp; ?\d\d\ ([45]\.\d\.\d{1,2})'  => 'x',         # use the code from the regex
         'Status: ([45]\.\d\.\d{1,2})'  => 'x',         # use the code from the regex

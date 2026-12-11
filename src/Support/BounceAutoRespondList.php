@@ -4,7 +4,7 @@ namespace Xaamin\MailBounce\Support;
 class BounceAutoRespondList
 {
     # triggers for auto responders
-    protected $_values = [
+    protected static $_values = [
         '^\[?auto.{0,20}reply\]?',
         '^auto[ -]?response',
         '^Yahoo! auto response',
