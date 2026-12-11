@@ -1,6 +1,6 @@
 {
   "name": "@xaamin/mail-bounce",
-  "version": "0.0.0",
+  "version": "1.0.0",
   "private": true,
   "description": "Tooling (husky, commitlint, release-it) for xaamin/mail-bounce",
   "author": "Benjamín Martínez Mateos",
