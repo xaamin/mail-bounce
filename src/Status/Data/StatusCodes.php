@@ -1,10 +1,13 @@
 <?php
-namespace Xaamin\MailBounce\Support;
 
-class BounceStatusCodes
+namespace Xaamin\MailBounce\Status\Data;
+
+/**
+ * @internal Enhanced mail system status codes (RFC 3463 and the IANA registry).
+ */
+final class StatusCodes
 {
-
-    protected static $_codes = [
+    private const CLASSES = [
         # [RFC3463] (Standards track)
         '2' => [
             'title' => 'Success',
@@ -20,7 +23,7 @@ class BounceStatusCodes
         ]
     ];
 
-    protected static $_subcodes = [
+    private const SUBJECTS = [
         # [RFC3463] (Standards Track)
         '0.0' => [
             'title' => 'Other undefined Status',
@@ -362,15 +365,14 @@ class BounceStatusCodes
         ],
     ];
 
-    public static function codes()
+    public static function classes(): array
     {
-        return BounceStatusCodes::$_codes;
+        return self::CLASSES;
     }
 
 
-    public static function subcodes()
+    public static function subjects(): array
     {
-        return BounceStatusCodes::$_subcodes;
+        return self::SUBJECTS;
     }
-
 }

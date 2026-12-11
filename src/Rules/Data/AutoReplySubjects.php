@@ -1,10 +1,14 @@
 <?php
-namespace Xaamin\MailBounce\Support;
 
-class BounceAutoRespondList
+namespace Xaamin\MailBounce\Rules\Data;
+
+/**
+ * @internal Default rules shipped with the package.
+ */
+final class AutoReplySubjects
 {
     # triggers for auto responders
-    protected static $_values = [
+    private const VALUES = [
         '^\[?auto.{0,20}reply\]?',
         '^auto[ -]?response',
         '^Yahoo! auto response',
@@ -15,8 +19,8 @@ class BounceAutoRespondList
         "\350\207\252\345\212\250\345\233\236\345\244\215"   #sino.com,  163.com  UTF8 encoded
     ];
 
-    public static function values()
+    public static function all(): array
     {
-        return BounceAutoRespondList::$_values;
+        return self::VALUES;
     }
 }

@@ -1,9 +1,13 @@
 <?php
-namespace Xaamin\MailBounce\Support;
 
-class BounceSubjectList
+namespace Xaamin\MailBounce\Rules\Data;
+
+/**
+ * @internal Default rules shipped with the package.
+ */
+final class BounceSubjects
 {
-    protected static $_values = [
+    private const VALUES = [
         'deletver reports about your e?mail',
         'delivery errors',
         'delivery failure',
@@ -15,7 +19,7 @@ class BounceSubjectList
         'delivery status',
         'failure delivery',
         'failure notice',
-        'mail delivery fail',			#catches failure and failed
+        'mail delivery fail',           #catches failure and failed
         'mail delivery system',
         'mailserver notification',
         'mail status report',
@@ -24,9 +28,9 @@ class BounceSubjectList
         'mdaemon notification',
         'message delayed',
         'nondeliverable mail',
-        'Non[_ ]remis[_ ]',			#fr
-        'No[_ ]se[_ ]puede[_ ]entregar',	#es
-        'Onbestelbaar',				#nl
+        'Non[_ ]remis[_ ]',         #fr
+        'No[_ ]se[_ ]puede[_ ]entregar',    #es
+        'Onbestelbaar',             #nl
         'returned e?mail',
         'returned to sender',
         'returning message to sender',
@@ -36,8 +40,8 @@ class BounceSubjectList
         'warning: message',
     ];
 
-    public static function values()
+    public static function all(): array
     {
-        return BounceSubjectList::$_values;
+        return self::VALUES;
     }
 }

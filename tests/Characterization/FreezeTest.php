@@ -1,12 +1,15 @@
 <?php
 
-use Xaamin\MailBounce\BounceHandler;
+use Xaamin\MailBounce\Analyzer;
+use Xaamin\MailBounce\Rules\Beacon;
+use Xaamin\MailBounce\Rules\Rules;
 use Xaamin\MailBounce\Tests\Characterization\Capture;
 
 /*
- * Frozen behaviour of the original parser. Expected values live in
- * tests/Fixtures/expected/<fixture>.php. Regenerate them on purpose with
- * UPDATE_SNAPSHOTS=1 composer test and review the git diff.
+ * Behaviour of the original BounceHandler, frozen before the OOP refactor.
+ * Expected values live in tests/Fixtures/expected/<fixture>.php. When a
+ * change is intended, regenerate them with UPDATE_SNAPSHOTS=1 composer test
+ * and review the git diff.
  */
 
 function expectFrozen(string $name, array $actual): void
@@ -17,7 +20,7 @@ function expectFrozen(string $name, array $actual): void
         file_put_contents($file, "<?php\n\nreturn " . var_export($actual, true) . ";\n");
     }
 
-    expect($actual)->toBe(require $file);
+    expect(Capture::normalize($actual))->toBe(Capture::normalize(require $file));
 }
 
 it('keeps the parsing result of', function (string $name) {
@@ -32,17 +35,30 @@ it('parses LF and CRLF line endings the same way', function (string $name) {
 })->with(['dsn-postfix-hard', 'exim-failed-recipient', 'fbl-arf', 'qmail-plain']);
 
 it('keeps the beacon extraction', function () {
-    $handler = new class () extends BounceHandler {
-        protected $webBeaconPreg1 = '/open\.php\?u=([\w-]+)/';
-        protected $xHeaderSearch1 = 'X-Campaign-Id';
-    };
+    $rules = Rules::defaults()
+        ->addBeacon(new Beacon('web', pattern: '/open\.php\?u=([\w-]+)/'))
+        ->addBeacon(new Beacon('header', header: 'X-Campaign-Id'));
 
-    expectFrozen('beacons', Capture::run(email('fbl-arf'), $handler));
+    expectFrozen('beacons', Capture::run(email('fbl-arf'), $rules));
 });
 
-it('resets its state between parses', function () {
-    $handler = new BounceHandler();
-    $handler->parse(email('fbl-arf'));
+it('does not keep state between analyses', function () {
+    $analyzer = new Analyzer(Rules::defaults());
+    $analyzer->analyze(email('fbl-arf'));
 
-    expect(Capture::run(email('regular'), $handler))->toBe(Capture::run(email('regular')));
+    expect($analyzer->analyze(email('regular')))->toEqual((new Analyzer(Rules::defaults()))->analyze(email('regular')));
 });
+
+it('emits no PHP warnings or deprecations', function (string $name) {
+    set_error_handler(function (int $level, string $message) use ($name) {
+        throw new ErrorException("{$name}: {$message}", 0, $level);
+    });
+
+    try {
+        (new Analyzer(Rules::defaults()))->analyze(email($name));
+    } finally {
+        restore_error_handler();
+    }
+
+    expect(true)->toBeTrue();
+})->with(fixtureNames());

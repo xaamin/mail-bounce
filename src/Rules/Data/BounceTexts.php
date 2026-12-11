@@ -1,10 +1,13 @@
 <?php
-namespace Xaamin\MailBounce\Support;
 
-class BounceTextList
+namespace Xaamin\MailBounce\Rules\Data;
+
+/**
+ * @internal Default rules shipped with the package.
+ */
+final class BounceTexts
 {
-
-    protected static $_values = [
+    private const VALUES = [
         '[45]\d\d[- ]#?([45]\.\d\.\d{1,2})'  => 'x',         # use the code from the regex
         'Diagnostic[- ][Cc]ode: smtp; ?\d\d\ ([45]\.\d\.\d{1,2})'  => 'x',         # use the code from the regex
         'Status: ([45]\.\d\.\d{1,2})'  => 'x',         # use the code from the regex
@@ -45,7 +48,7 @@ class BounceTextList
         'retry timeout exceeded' => '4.4.7',
         'queue too long' => '4.4.7',
         '554 delivery error:'  => '5.1.1',     #SB: Yahoo/rogers.com generic delivery failure (see also OU-00)
-        'account has been disabled' => '5.1.1',
+        'account has been disabled' => '5.2.1',
         'account is unavailable' => '5.1.1',
         'Account not found' => '5.1.1',
         'Address invalid' => '5.1.1',
@@ -68,7 +71,7 @@ class BounceTextList
         'Invalid mailbox' => '5.1.1',
         'Invalid recipient' => '5.1.1',
         'Mailbox not found' => '5.1.1',
-        'mailbox unavailable' => '5.1.1',
+        'mailbox unavailable' => '5.2.0',
         'nie istnieje' => '5.1.1',     #.PL "does not exist"
         'Nie ma takiego konta' => '5.1.1',     #.PL "no such account"
         'No mail box available for this user' => '5.1.1',
@@ -135,13 +138,11 @@ class BounceTextList
         'exceeded the rate limit' => '5.2.0',
         'Local Policy Violation' => '5.2.0',
         'Mailbox currently suspended' => '5.2.0',
-        'mailbox unavailable' => '5.2.0',
         'mail can not be delivered' => '5.2.0',
         'Delivery failed' => '5.2.0',
         'mail couldn\'t be delivered' => '5.2.0',
         'The account or domain may not exist' => '5.2.0',     #I guess.... seems like 5.1.1, 5.1.2, or 5.4.4 would fit too, but 5.2.0 seemed most generic
         'Account disabled' => '5.2.1',
-        'account has been disabled' => '5.2.1',
         'Account Inactive' => '5.2.1',
         'Adressat unbekannt oder Mailbox deaktiviert' => '5.2.1',
         'Destinataire inconnu ou boite aux lettres desactivee' => '5.2.1',     #.FR disabled
@@ -206,8 +207,8 @@ class BounceTextList
         'Your message was declared Spam' => '5.7.1'
     ];
 
-    public static function values()
+    public static function all(): array
     {
-        return BounceTextList::$_values;
+        return self::VALUES;
     }
 }
