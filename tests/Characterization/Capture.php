@@ -3,13 +3,13 @@
 namespace Xaamin\MailBounce\Tests\Characterization;
 
 use Xaamin\MailBounce\Analyzer;
-use Xaamin\MailBounce\Enums\MessageType;
 use Xaamin\MailBounce\Result\Recipient;
 use Xaamin\MailBounce\Rules\Rules;
 
 /**
- * Projects a Result onto the shape the original BounceHandler exposed, so
- * the snapshots frozen before the refactor keep guarding the behaviour.
+ * Projects a Result onto the shape the original BounceHandler exposed. The
+ * snapshots were frozen with that class before the refactor; later changes
+ * to them are deliberate and reviewed in git.
  */
 final class Capture
 {
@@ -23,11 +23,7 @@ final class Capture
 
         return [
             'output' => array_map(fn (Recipient $r) => $r->toArray(), $result->recipients),
-            'type' => match ($result->type) {
-                MessageType::Bounce => 'bounce',
-                MessageType::Complaint => 'fbl',
-                default => false,
-            },
+            'type' => $result->type->value,
             'action' => $first?->action->value ?? '',
             'status' => (string) $first?->status,
             'recipient' => $result->recipient(),

@@ -5,7 +5,7 @@ return array (
   array (
     0 => 
     array (
-      'recipient' => ' happy@example.net',
+      'recipient' => 'happy@example.net',
       'status' => '2.0.0',
       'action' => 'delivered',
       'diagnostic' => 
@@ -28,10 +28,10 @@ return array (
       ),
     ),
   ),
-  'type' => false,
+  'type' => 'delivered',
   'action' => 'delivered',
   'status' => '2.0.0',
-  'recipient' => ' happy@example.net',
+  'recipient' => 'happy@example.net',
   'subject' => 'Successful Mail Delivery Report',
   'feedbackType' => '',
   'feedback' => 
@@ -39,7 +39,4 @@ return array (
   ),
   'xHeaderBeacon1' => '',
   'webBeacon1' => NULL,
-  'warnings' => 
-  array (
-  ),
 );

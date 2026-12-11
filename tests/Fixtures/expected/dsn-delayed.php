@@ -5,7 +5,7 @@ return array (
   array (
     0 => 
     array (
-      'recipient' => ' slow@example.net',
+      'recipient' => 'slow@example.net',
       'status' => '4.4.1',
       'action' => 'delayed',
       'diagnostic' => 
@@ -28,10 +28,10 @@ return array (
       ),
     ),
   ),
-  'type' => false,
+  'type' => 'delayed',
   'action' => 'delayed',
   'status' => '4.4.1',
-  'recipient' => ' slow@example.net',
+  'recipient' => 'slow@example.net',
   'subject' => 'Delayed Mail (still being retried)',
   'feedbackType' => '',
   'feedback' => 
@@ -39,7 +39,4 @@ return array (
   ),
   'xHeaderBeacon1' => '',
   'webBeacon1' => NULL,
-  'warnings' => 
-  array (
-  ),
 );

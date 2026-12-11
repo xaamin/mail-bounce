@@ -5,6 +5,7 @@ namespace Xaamin\MailBounce\Detection;
 use Xaamin\MailBounce\Enums\MessageType;
 use Xaamin\MailBounce\Message\Message;
 use Xaamin\MailBounce\Rules\Rules;
+use Xaamin\MailBounce\Support\BounceText;
 use Xaamin\MailBounce\Support\Macroable;
 
 /**
@@ -71,7 +72,10 @@ final class Context
      */
     public function statusFromText(string $recipient): string
     {
-        $this->matcher ??= new StatusTextMatcher($this->rules, $this->message->bodyLines());
+        $this->matcher ??= new StatusTextMatcher(
+            $this->rules,
+            explode("\r\n", BounceText::withoutOriginalMessage($this->message->body()))
+        );
 
         return $this->matcher->find($recipient);
     }

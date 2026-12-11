@@ -1,0 +1,23 @@
+Return-Path: <>
+From: Mail Delivery Subsystem <MAILER-DAEMON@googlemail.example.com>
+To: sender@example.com
+Subject: Message not delivered
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="dmarc-boundary"
+
+--dmarc-boundary
+Content-Type: text/plain; charset="UTF-8"
+
+Your message wasn't delivered to strict@example.net because the domain example.com has a strict policy.
+
+The response was:
+550 5.7.26 Unauthenticated email from example.com is not accepted due to domain's DMARC policy.
+
+--dmarc-boundary
+Content-Type: text/rfc822-headers
+
+From: sender@example.com
+To: strict@example.net
+Subject: Hello
+
+--dmarc-boundary--

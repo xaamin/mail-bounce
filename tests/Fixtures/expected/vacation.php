@@ -5,18 +5,16 @@ return array (
   array (
     0 => 
     array (
+      'recipient' => 'boss@example.net',
+      'status' => '',
       'action' => 'autoreply',
-      'messages' => 
-      array (
-        'code' => NULL,
-        'subcode' => '.',
-      ),
+      'messages' => NULL,
     ),
   ),
-  'type' => false,
+  'type' => 'autoreply',
   'action' => 'autoreply',
   'status' => '',
-  'recipient' => '',
+  'recipient' => 'boss@example.net',
   'subject' => 'Out of Office: Hello',
   'feedbackType' => '',
   'feedback' => 
@@ -24,12 +22,4 @@ return array (
   ),
   'xHeaderBeacon1' => '',
   'webBeacon1' => NULL,
-  'warnings' => 
-  array (
-    0 => 'Undefined array key "status"',
-    1 => 'explode(): Passing null to parameter #2 ($string) of type string is deprecated',
-    2 => 'Undefined array key ""',
-    3 => 'Undefined array key 1',
-    4 => 'Undefined array key 2',
-  ),
 );

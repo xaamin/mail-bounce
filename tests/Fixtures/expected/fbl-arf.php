@@ -5,9 +5,9 @@ return array (
   array (
     0 => 
     array (
-      'action' => 'failed',
-      'status' => '5.7.1',
       'recipient' => 'complainer@example.org',
+      'status' => '5.7.1',
+      'action' => 'failed',
       'messages' => 
       array (
         'code' => 
@@ -23,7 +23,7 @@ return array (
       ),
     ),
   ),
-  'type' => 'fbl',
+  'type' => 'complaint',
   'action' => 'failed',
   'status' => '5.7.1',
   'recipient' => 'complainer@example.org',
@@ -49,7 +49,4 @@ return array (
   ),
   'xHeaderBeacon1' => '',
   'webBeacon1' => NULL,
-  'warnings' => 
-  array (
-  ),
 );

@@ -40,7 +40,7 @@ final class StatusCode implements Stringable
             return null;
         }
 
-        if (preg_match('/([245]\.[01234567]\.\d{1,2})\s*(.*)/', $text, $m)) {
+        if (preg_match('/([245]\.[01234567]\.\d{1,3})\s*(.*)/', $text, $m)) {
             return self::fromString($m[1]);
         }
 

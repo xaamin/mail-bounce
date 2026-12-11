@@ -37,11 +37,30 @@ final class Result
         return $this->type === MessageType::Complaint;
     }
 
+    public function isAutoReply(): bool
+    {
+        return $this->type === MessageType::AutoReply;
+    }
+
+    public function isDelayed(): bool
+    {
+        return $this->type === MessageType::Delayed;
+    }
+
+    public function isDelivered(): bool
+    {
+        return $this->type === MessageType::Delivered;
+    }
+
     /**
-     * Some recipient failed permanently.
+     * A bounce where some recipient failed permanently.
      */
     public function isHardBounce(): bool
     {
+        if (! $this->isBounce()) {
+            return false;
+        }
+
         foreach ($this->recipients as $recipient) {
             if ($recipient->isHardBounce()) {
                 return true;
@@ -52,11 +71,12 @@ final class Result
     }
 
     /**
-     * Every failure is temporary.
+     * A bounce or delay warning where every failure is temporary.
      */
     public function isSoftBounce(): bool
     {
-        return $this->recipients !== [] && ! $this->isHardBounce()
+        return ($this->isBounce() || $this->isDelayed())
+            && ! $this->isHardBounce()
             && array_filter($this->recipients, fn (Recipient $r) => $r->isSoftBounce()) !== [];
     }
 

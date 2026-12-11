@@ -12,7 +12,6 @@ use Xaamin\MailBounce\Parsers\FeedbackLoopParser;
 use Xaamin\MailBounce\Parsers\MultipartBounceParser;
 use Xaamin\MailBounce\Parsers\Parser;
 use Xaamin\MailBounce\Parsers\PlainTextBounceParser;
-use Xaamin\MailBounce\Parsers\VacationParser;
 use Xaamin\MailBounce\Rules\Data\AutoReplySubjects;
 use Xaamin\MailBounce\Rules\Data\BounceSubjects;
 use Xaamin\MailBounce\Rules\Data\BounceTexts;
@@ -54,10 +53,9 @@ final class Rules
             SmtpCodeMap::defaults(),
             [
                 new FeedbackLoopParser(),
-                new VacationParser(),
-                new AutoReplyParser(),
                 new DeliveryStatusParser(),
                 new EximParser(),
+                new AutoReplyParser(),
                 new MultipartBounceParser(),
                 new PlainTextBounceParser(),
             ],

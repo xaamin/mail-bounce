@@ -4,7 +4,7 @@ return array (
   'output' => 
   array (
   ),
-  'type' => false,
+  'type' => 'unknown',
   'action' => '',
   'status' => '',
   'recipient' => '',
@@ -15,7 +15,4 @@ return array (
   ),
   'xHeaderBeacon1' => '',
   'webBeacon1' => NULL,
-  'warnings' => 
-  array (
-  ),
 );

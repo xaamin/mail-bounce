@@ -78,6 +78,19 @@ final class ResultBuilder
         return $this;
     }
 
+    /**
+     * Recipients collected so far.
+     *
+     * @return list<Recipient>
+     */
+    public function recipients(): array
+    {
+        return array_values(array_map(
+            fn (array $data) => new Recipient($data['email'], $data['status'], $data['action'], $data['diagnostic']),
+            $this->recipients
+        ));
+    }
+
     public function feedback(FeedbackReport $feedback): self
     {
         $this->feedback = $feedback;
@@ -96,11 +109,11 @@ final class ResultBuilder
     {
         $recipients = [];
 
-        foreach ($this->recipients as $data) {
-            $recipient = new Recipient($data['email'], $data['status'], $data['action'], $data['diagnostic']);
-
+        foreach ($this->recipients() as $recipient) {
             if (! $recipient->isEmpty()) {
-                $recipients[] = $recipient->withDescription($catalog->describe($recipient->status));
+                $recipients[] = $recipient->withDescription(
+                    $recipient->status === null ? null : $catalog->describe($recipient->status)
+                );
             }
         }
 

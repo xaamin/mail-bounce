@@ -363,6 +363,18 @@ final class StatusCodes
             'title' => 'Sender address has null MX',
             'description' => 'This status code is returned when the associated sender address has a null MX, and the SMTP receiver is configured to reject mail from such sender (e.g., because it could not return a DSN).',
         ],
+        '7.28' => [
+            'title' => 'Mail flood detected',
+            'description' => 'The message appears to be part of a mail flood of similar abusive messages.',
+        ],
+        '7.29' => [
+            'title' => 'ARC validation failure',
+            'description' => 'This status code may be returned when a message fails ARC validation.',
+        ],
+        '7.30' => [
+            'title' => 'REQUIRETLS support required',
+            'description' => 'This indicates that the message was not able to be forwarded because it was received with a REQUIRETLS requirement and none of the SMTP servers to which the message should be forwarded provide this support.',
+        ],
     ];
 
     public static function classes(): array

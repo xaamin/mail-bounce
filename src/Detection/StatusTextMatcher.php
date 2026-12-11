@@ -7,7 +7,7 @@ use Xaamin\MailBounce\Support\EmailAddress;
 
 /**
  * Reads the human readable text of a non-standard bounce and guesses the
- * status code for a recipient, starting at the line that mentions it.
+ * status code for a recipient, starting at the lines that mention it.
  */
 final class StatusTextMatcher
 {
@@ -22,30 +22,39 @@ final class StatusTextMatcher
     ) {
     }
 
-    public function find(string $recipient, int $from = 0): string
+    public function find(string $recipient): string
+    {
+        $mentions = array_keys(array_filter(
+            $this->lines,
+            fn (string $line) => stripos($line, $recipient) !== false
+        ));
+
+        // The status is on the line that mentions the recipient or right after it
+        foreach ($mentions as $line) {
+            $status = $this->scan($recipient, $line);
+
+            if ($status !== null) {
+                return $status;
+            }
+        }
+
+        return ($mentions === [] ? $this->scan($recipient, 0) : null) ?? self::UNKNOWN;
+    }
+
+    /**
+     * Matches lines from $from until a line mentions a different address,
+     * which starts the section of another recipient.
+     */
+    private function scan(string $recipient, int $from): ?string
     {
         $count = count($this->lines);
 
         for ($i = $from; $i < $count; $i++) {
             $line = trim($this->lines[$i]);
 
-            // The status is usually in the lines that follow the recipient
-            if (stripos($line, $recipient) !== false) {
-                $status = $this->find($recipient, $i + 1);
-
-                if ($status) {
-                    return $status;
-                }
-            }
-
-            // End of the human readable part
-            if (stripos($line, '------ This is a copy of the message') !== false) {
-                break;
-            }
-
-            // Another address starts the section of a different recipient
             if (
-                stripos($line, $recipient) === false
+                $i > $from
+                && stripos($line, $recipient) === false
                 && strpos($line, 'FROM:<') === false
                 && EmailAddress::findAll($line) !== []
             ) {
@@ -59,19 +68,19 @@ final class StatusTextMatcher
             }
         }
 
-        return self::UNKNOWN;
+        return null;
     }
 
     private function matchLine(string $line): ?string
     {
         foreach ($this->rules->bounceTexts() as $pattern => $status) {
             if (preg_match("/{$pattern}/i", $line, $m)) {
-                return $m[1] ?? $status;
+                return $status === 'x' ? ($m[1] ?? null) : $status;
             }
         }
 
         // RFC 1893 enhanced status code
-        if (preg_match('/\W([245]\.[01234567]\.[0-9]{1,2})\W/', $line, $m)) {
+        if (preg_match('/(?:^|\W)([245]\.[01234567]\.[0-9]{1,3})(?:\W|$)/', $line, $m)) {
             return $m[1];
         }
 

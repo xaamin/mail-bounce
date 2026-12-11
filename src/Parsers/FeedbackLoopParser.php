@@ -4,6 +4,7 @@ namespace Xaamin\MailBounce\Parsers;
 
 use Xaamin\MailBounce\Detection\Context;
 use Xaamin\MailBounce\Enums\Action;
+use Xaamin\MailBounce\Enums\MessageType;
 use Xaamin\MailBounce\Message\HeaderParser;
 use Xaamin\MailBounce\Message\Message;
 use Xaamin\MailBounce\Result\FeedbackReport;
@@ -45,9 +46,11 @@ final class FeedbackLoopParser implements Parser
             $fields['Original-mail-from'] = EmailAddress::stripBrackets($fields['Original-mail-from']);
         }
 
-        $fields['Original-rcpt-to'] = EmailAddress::stripBrackets($fields['Original-rcpt-to'] ?? null);
+        $fields['Original-rcpt-to'] = EmailAddress::findAll($fields['Original-rcpt-to'] ?? null)[0]
+            ?? EmailAddress::stripBrackets($fields['Original-rcpt-to'] ?? null);
 
         $result
+            ->type(MessageType::Complaint)
             ->subject(trim(str_ireplace('Fw:', '', $message->subject())) ?: $message->subject())
             ->feedback(new FeedbackReport($fields))
             ->addRecipient($fields['Original-rcpt-to'], '5.7.1', Action::Failed);
@@ -90,18 +93,22 @@ final class FeedbackLoopParser implements Parser
         $fields = HeaderParser::parse((string) $message->reportPart());
         $returned = HeaderParser::parse((string) $message->returnedPart());
 
-        if (! empty($returned['Return-path'])) {
-            $fields['Original-mail-from'] = $returned['Return-path'];
-        } elseif (empty($fields['Original-mail-from']) && ! empty($returned['From'])) {
-            $fields['Original-mail-from'] = $returned['From'];
+        // The report fields are authoritative; the returned message only fills gaps
+        if (empty($fields['Original-mail-from'])) {
+            $fields['Original-mail-from'] = $this->address($returned['Return-path'] ?? null)
+                ?? $this->address($returned['From'] ?? null);
         }
 
-        if (empty($fields['Original-rcpt-to']) && ! empty($fields['Removal-recipient'])) {
-            $fields['Original-rcpt-to'] = $fields['Removal-recipient'];
-        } elseif (! empty($returned['To'])) {
-            $fields['Original-rcpt-to'] = $returned['To'];
+        if (empty($fields['Original-rcpt-to'])) {
+            $fields['Original-rcpt-to'] = $this->address($fields['Removal-recipient'] ?? null)
+                ?? $this->address($returned['To'] ?? null);
         }
 
-        return $fields;
+        return array_filter($fields, fn ($value) => $value !== null);
+    }
+
+    private function address(mixed $value): ?string
+    {
+        return is_string($value) ? (EmailAddress::findAll($value)[0] ?? null) : null;
     }
 }

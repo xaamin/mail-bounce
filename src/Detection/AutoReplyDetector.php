@@ -21,9 +21,22 @@ final class AutoReplyDetector
             }
         }
 
-        // RFC 3834 section 5 (AOL, Gmail, ...)
-        if (stripos((string) $message->header('Auto-Submitted'), 'auto-replied') !== false) {
+        // RFC 3834 section 5 (Gmail, AOL, ...) and RFC 5436 notifications
+        if (preg_match('/auto-(replied|notified)/i', (string) $message->header('Auto-Submitted'))) {
             return true;
+        }
+
+        foreach (['Precedence', 'X-Precedence'] as $header) {
+            if (stripos((string) $message->header($header), 'auto_reply') !== false) {
+                return true;
+            }
+        }
+
+        // Exchange, Zimbra, cPanel and others
+        foreach (['X-Autoreply', 'X-Autorespond', 'X-Autoresponder', 'X-Vacation'] as $header) {
+            if ($message->headers()->has($header)) {
+                return true;
+            }
         }
 
         return stripos((string) $message->header('Delivered-To'), 'autoresponder') !== false;

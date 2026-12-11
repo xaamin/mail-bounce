@@ -3,8 +3,11 @@
 namespace Xaamin\MailBounce\Parsers;
 
 use Xaamin\MailBounce\Detection\Context;
+use Xaamin\MailBounce\Enums\Action;
+use Xaamin\MailBounce\Enums\MessageType;
 use Xaamin\MailBounce\Message\Message;
 use Xaamin\MailBounce\Result\Diagnostic;
+use Xaamin\MailBounce\Result\Recipient;
 use Xaamin\MailBounce\Result\ResultBuilder;
 use Xaamin\MailBounce\Status\StatusCode;
 use Xaamin\MailBounce\Support\EmailAddress;
@@ -39,13 +42,42 @@ final class DeliveryStatusParser implements Parser
                 ? new Diagnostic($fields['Diagnostic-code']['type'], $fields['Diagnostic-code']['text'])
                 : null;
 
+            $status = StatusCode::extract($fields['Status'] ?? null);
+
             $result->addRecipient(
                 $this->recipient($fields),
-                StatusCode::extract($fields['Status'] ?? null),
-                $fields['Action'] ?? null,
+                $status,
+                Action::fromValue($fields['Action'] ?? null) ?? $status?->action(),
                 $diagnostic,
             );
         }
+
+        $result->type($this->type($result));
+    }
+
+    /**
+     * Bounce when any recipient failed; delayed or delivered when every
+     * recipient was.
+     */
+    private function type(ResultBuilder $result): MessageType
+    {
+        $actions = array_map(fn (Recipient $r) => $r->action, $result->recipients());
+
+        if ($actions === []) {
+            return MessageType::Bounce;
+        }
+
+        $delivered = [Action::Delivered, Action::Relayed, Action::Expanded, Action::Success];
+
+        if (array_diff(array_map(fn (?Action $a) => $a?->value, $actions), array_map(fn (Action $a) => $a->value, $delivered)) === []) {
+            return MessageType::Delivered;
+        }
+
+        if (array_filter($actions, fn (?Action $a) => $a !== Action::Delayed) === []) {
+            return MessageType::Delayed;
+        }
+
+        return MessageType::Bounce;
     }
 
     /**

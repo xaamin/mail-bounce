@@ -93,13 +93,14 @@ describe('rules', function () use ($customBounce) {
     });
 
     it('recognises new auto-reply subjects', function () {
-        $raw = "Return-Path: <me@example.net>\nFrom: me@example.net\nSubject: Respuesta automatica: Hola\n\nHola";
+        $raw = "Return-Path: <me@example.net>\nFrom: me@example.net\nSubject: Automatiskt svar: Hej\n\nHej";
 
-        expect(MailBounce::analyze($raw)->first())->toBeNull();
+        expect(MailBounce::analyze($raw)->type)->toBe(MessageType::Unknown);
 
-        MailBounce::autoReplySubject('^respuesta autom[aá]tica');
+        MailBounce::autoReplySubject('^automatiskt svar');
 
-        expect(MailBounce::analyze($raw)->first()->action)->toBe(Action::Transient);
+        expect(MailBounce::analyze($raw)->type)->toBe(MessageType::AutoReply)
+            ->and(MailBounce::analyze($raw)->first()->action)->toBe(Action::AutoReply);
     });
 
     it('describes new status codes', function () {

@@ -38,6 +38,18 @@ final class BounceSubjects
         'undeliverable',
         'undelivered mail',
         'warning: message',
+        'warning: could not send',
+        'delayed mail',
+        'mail could not be delivered',
+        'message not delivered',
+        'unzustellbar',                                 # de
+        'nicht zustellbar',                             # de
+        'non recapitabile',                             # it
+        'niet bestelbaar',                              # nl
+        'notificaci(o|\xC3\xB3)n de estado de entrega',   # es (Gmail)
+        'mensaje no entregado',                         # es
+        'mensagem n(a|\xC3\xA3)o entregue',               # pt
+        'n(a|\xC3\xA3)o (foi poss(i|\xC3\xAD)vel )?entreg',   # pt
     ];
 
     public static function all(): array

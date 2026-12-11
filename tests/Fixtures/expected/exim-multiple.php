@@ -25,7 +25,7 @@ return array (
     1 => 
     array (
       'recipient' => 'nohost@example.org',
-      'status' => '5.5.0',
+      'status' => '5.4.4',
       'action' => 'failed',
       'messages' => 
       array (
@@ -36,8 +36,8 @@ return array (
         ),
         'subcode' => 
         array (
-          'title' => 'Other or undefined protocol status',
-          'description' => 'Something was wrong with the protocol necessary to deliver the message to the next hop and the problem cannot be well expressed with any of the other provided detail codes.',
+          'title' => 'Unable to route',
+          'description' => 'The mail system was unable to determine the next hop for the message because the necessary routing information was unavailable from the directory server. This is useful for both permanent and persistent transient errors. A DNS lookup returning only an SOA (Start of Administration) record for a domain name is one example of the unable to route error.',
         ),
       ),
     ),
@@ -53,7 +53,4 @@ return array (
   ),
   'xHeaderBeacon1' => '',
   'webBeacon1' => NULL,
-  'warnings' => 
-  array (
-  ),
 );

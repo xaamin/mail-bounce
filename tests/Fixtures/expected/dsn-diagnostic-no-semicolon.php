@@ -5,13 +5,13 @@ return array (
   array (
     0 => 
     array (
-      'recipient' => ' odd@example.net',
+      'recipient' => 'odd@example.net',
       'status' => '5.1.1',
       'action' => 'failed',
       'diagnostic' => 
       array (
-        'type' => '550 5.1.1 User unknown',
-        'text' => '',
+        'type' => '',
+        'text' => '550 5.1.1 User unknown',
       ),
       'messages' => 
       array (
@@ -31,7 +31,7 @@ return array (
   'type' => 'bounce',
   'action' => 'failed',
   'status' => '5.1.1',
-  'recipient' => ' odd@example.net',
+  'recipient' => 'odd@example.net',
   'subject' => 'Undelivered Mail Returned to Sender',
   'feedbackType' => '',
   'feedback' => 
@@ -39,9 +39,4 @@ return array (
   ),
   'xHeaderBeacon1' => '',
   'webBeacon1' => NULL,
-  'warnings' => 
-  array (
-    0 => 'Undefined array key 1',
-    1 => 'trim(): Passing null to parameter #1 ($string) of type string is deprecated',
-  ),
 );

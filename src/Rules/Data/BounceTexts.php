@@ -8,9 +8,9 @@ namespace Xaamin\MailBounce\Rules\Data;
 final class BounceTexts
 {
     private const VALUES = [
-        '[45]\d\d[- ]#?([45]\.\d\.\d{1,2})'  => 'x',         # use the code from the regex
-        'Diagnostic[- ][Cc]ode: smtp; ?\d\d\ ([45]\.\d\.\d{1,2})'  => 'x',         # use the code from the regex
-        'Status: ([45]\.\d\.\d{1,2})'  => 'x',         # use the code from the regex
+        '[45]\d\d[- ]#?([45]\.\d\.\d{1,3})'  => 'x',         # use the code from the regex
+        'Diagnostic[- ][Cc]ode: smtp; ?\d\d\ ([45]\.\d\.\d{1,3})'  => 'x',         # use the code from the regex
+        'Status: ([45]\.\d\.\d{1,3})'  => 'x',         # use the code from the regex
         'not yet been delivered' => '4.2.0',
         'Message will be retried for' => '4.2.0',
         'Connection frequency limited\. http:\/\/service\.mail\.qq\.com' => '4.2.0',
@@ -47,7 +47,7 @@ final class BounceTexts
         'Try later' => '4.3.2',
         'retry timeout exceeded' => '4.4.7',
         'queue too long' => '4.4.7',
-        '554 delivery error:'  => '5.1.1',     #SB: Yahoo/rogers.com generic delivery failure (see also OU-00)
+        '554:? delivery error:'  => '5.1.1',     #SB: Yahoo/rogers.com generic delivery failure (see also OU-00)
         'account has been disabled' => '5.2.1',
         'account is unavailable' => '5.1.1',
         'Account not found' => '5.1.1',
@@ -160,7 +160,8 @@ final class BounceTexts
         'Podane konto jest zablokowane administracyjnie lub nieaktywne' => '5.2.1',     #.PL locked or inactive
         "Questo indirizzo e' bloccato per inutilizzo" => '5.2.1',     #.IT blocked/expired
         'Recipient mailbox was disabled' => '5.2.1',
-        'Domain name not found' => '5.2.1',
+        'Host or domain name not found' => '5.4.4',     # Postfix DNS failure
+        'Domain name not found' => '5.1.2',
         'couldn\'t find any host named' => '5.4.4',
         'couldn\'t find any host by that name' => '5.4.4',
         'PERM_FAILURE: DNS Error' => '5.4.4',     #SB: Routing failure
@@ -204,7 +205,20 @@ final class BounceTexts
         'TRANSACTION FAILED' => '5.7.1',
         'Transaction rejected' => '5.7.1',
         'Wiadomosc zostala odrzucona przez system antyspamowy' => '5.7.1',     #.PL rejected as spam
-        'Your message was declared Spam' => '5.7.1'
+        'Your message was declared Spam' => '5.7.1',
+        "doesn't have an? .{1,60} account" => '5.1.1',     # Yahoo / AOL
+        'RecipientNotFound' => '5.1.1',     # Microsoft 365 RESOLVER.ADR.RecipientNotFound
+        'Name service error' => '5.4.4',
+        'Domain not found' => '5.1.2',
+        'Connection timed out' => '4.4.1',
+        'message expired' => '4.4.7',
+        'message (?:size )?exceeds (?:the )?(?:maximum|fixed|size)' => '5.3.4',
+        'message too (?:large|big)' => '5.3.4',
+        'DMARC policy' => '5.7.26',
+        'SPF (?:check )?fail' => '5.7.23',
+        'blocked using' => '5.7.1',
+        'spamhaus' => '5.7.1',
+        'spamcop' => '5.7.1',
     ];
 
     public static function all(): array

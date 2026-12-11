@@ -1,0 +1,9 @@
+Return-Path: <>
+From: MAILER-DAEMON@MX.EXAMPLE.COM
+To: SENDER@EXAMPLE.COM
+Subject: Rejected: Hello
+
+The following recipient was rejected by the remote server:
+
+<BIGMAILBOX@EXAMPLE.NET>
+552 Message size exceeds fixed maximum message size

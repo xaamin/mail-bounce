@@ -91,9 +91,7 @@ final class DeliveryStatus
         }
 
         if (isset($fields['Diagnostic-code'])) {
-            $parts = explode(';', $fields['Diagnostic-code']);
-
-            $fields['Diagnostic-code'] = ['type' => trim($parts[0]), 'text' => trim($parts[1] ?? '')];
+            $fields['Diagnostic-code'] = self::diagnostic($fields['Diagnostic-code']);
 
             // Plenty of servers report a permanent status with a temporary
             // diagnostic; trust the diagnostic and assert a generic transient failure
@@ -111,6 +109,20 @@ final class DeliveryStatus
         return $fields;
     }
 
+    /**
+     * "Diagnostic-Code: diagnostic-type; diagnostic", the type is optional in the wild.
+     *
+     * @return array{type: string, text: string}
+     */
+    private static function diagnostic(string $value): array
+    {
+        if (preg_match('/^\s*([\w-]+)\s*;\s*(.*)$/s', $value, $m)) {
+            return ['type' => $m[1], 'text' => trim($m[2])];
+        }
+
+        return ['type' => '', 'text' => trim($value)];
+    }
+
     private static function diagnosticStatus(string $text): ?string
     {
         if (preg_match('/(\d\.\d\.\d)\s/', $text, $m) || preg_match('/(\d\d\d)[\s\-]/', $text, $m)) {
@@ -125,9 +137,11 @@ final class DeliveryStatus
      */
     private static function typedValue(string $value): array
     {
-        $parts = explode(';', $value);
+        $parts = explode(';', $value, 2);
 
-        return ['type' => trim($parts[0]), 'addr' => trim($parts[1] ?? '')];
+        return count($parts) === 2
+            ? ['type' => trim($parts[0]), 'addr' => trim($parts[1])]
+            : ['type' => '', 'addr' => trim($parts[0])];
     }
 
     /**
@@ -141,13 +155,13 @@ final class DeliveryStatus
         if (strpos($parts[0], '@') !== false) {
             return [
                 'type' => ! empty($parts[1]) ? trim($parts[1]) : 'unknown',
-                'addr' => str_replace(['<', '>'], '', $parts[0]),
+                'addr' => trim(str_replace(['<', '>'], '', $parts[0])),
             ];
         }
 
         return [
             'type' => trim($parts[0]),
-            'addr' => str_replace(['<', '>'], '', $parts[1] ?? ''),
+            'addr' => trim(str_replace(['<', '>'], '', $parts[1] ?? '')),
         ];
     }
 }

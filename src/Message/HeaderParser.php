@@ -25,29 +25,20 @@ final class HeaderParser
     public static function parse(string|array $content): array
     {
         $headers = ['Received' => ''];
-        $entity = null;
-        $match = [];
 
-        if (! is_array($content)) {
-            $content = explode("\r\n", $content);
-        }
+        foreach (self::unfold(is_array($content) ? $content : explode("\r\n", $content)) as $line) {
+            if (! preg_match('/^([^\s.]*):\s*(.*)\s*/', $line, $match)) {
+                continue;
+            }
 
-        foreach ($content as $line) {
-            if (preg_match('/^([^\s.]*):\s*(.*)\s*/', $line, $match)) {
-                $entity = self::key($match[1]);
-                $value = self::decode($match[2]);
+            $entity = self::key($match[1]);
+            $value = trim(self::decode($match[2]));
 
-                if (empty($headers[$entity])) {
-                    $headers[$entity] = trim($value);
-                } elseif ($headers['Received']) {
-                    // Repeated headers (Received, ...) are piled up with pipes
-                    if ($entity && $value && $value !== $headers[$entity]) {
-                        $headers[$entity] .= '|' . trim($value);
-                    }
-                }
-            } elseif ($entity !== null && $entity !== '' && preg_match('/^\s+(.+)\s*/', $line)) {
-                // Folded header: continuation of the previous one
-                $headers[$entity] .= ' ' . trim($line);
+            if (empty($headers[$entity])) {
+                $headers[$entity] = $value;
+            } elseif ($headers['Received'] && $entity && $value && $value !== $headers[$entity]) {
+                // Repeated headers (Received, ...) are piled up with pipes
+                $headers[$entity] .= '|' . $value;
             }
         }
 
@@ -55,6 +46,29 @@ final class HeaderParser
         $headers['Subject'] = $headers['Subject'] ?? '';
 
         return $headers;
+    }
+
+    /**
+     * Joins folded lines (RFC 5322 2.2.3) with the line they continue.
+     *
+     * @param list<string> $lines
+     * @return list<string>
+     */
+    private static function unfold(array $lines): array
+    {
+        $unfolded = [];
+
+        foreach ($lines as $line) {
+            if ($unfolded !== [] && preg_match('/^[ \t]+\S/', $line)) {
+                $last = array_key_last($unfolded);
+                $glue = str_ends_with($unfolded[$last], '?=') && str_starts_with(ltrim($line), '=?') ? '' : ' ';
+                $unfolded[$last] .= $glue . trim($line);
+            } else {
+                $unfolded[] = $line;
+            }
+        }
+
+        return $unfolded;
     }
 
     /**

@@ -22,7 +22,10 @@ final class BounceDetector
             }
         }
 
-        if (strpos((string) $message->header('Precedence'), 'auto_reply') !== false) {
+        if (
+            $message->headers()->contentTypeParameter('report-type') === 'delivery-status'
+            || $message->headers()->has('X-Failed-Recipients')
+        ) {
             return true;
         }
 

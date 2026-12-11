@@ -1,0 +1,14 @@
+Return-path: <>
+Received: from mail by mx.example.com with local (Exim 4.97)
+X-Failed-Recipients: one@example.net
+X-Failed-Recipients: two@example.net
+Auto-Submitted: auto-replied
+From: Mail Delivery System <Mailer-Daemon@mx.example.com>
+To: sender@example.com
+Subject: Mail delivery failed: returning message to sender
+
+  one@example.net
+    Mailbox is full
+
+  two@example.net
+    This account has been disabled

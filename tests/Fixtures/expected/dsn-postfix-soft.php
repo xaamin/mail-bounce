@@ -5,7 +5,7 @@ return array (
   array (
     0 => 
     array (
-      'recipient' => ' full@example.net',
+      'recipient' => 'full@example.net',
       'status' => '4.2.2',
       'action' => 'failed',
       'diagnostic' => 
@@ -31,7 +31,7 @@ return array (
   'type' => 'bounce',
   'action' => 'failed',
   'status' => '4.2.2',
-  'recipient' => ' full@example.net',
+  'recipient' => 'full@example.net',
   'subject' => 'Undelivered Mail Returned to Sender',
   'feedbackType' => '',
   'feedback' => 
@@ -39,7 +39,4 @@ return array (
   ),
   'xHeaderBeacon1' => '',
   'webBeacon1' => NULL,
-  'warnings' => 
-  array (
-  ),
 );

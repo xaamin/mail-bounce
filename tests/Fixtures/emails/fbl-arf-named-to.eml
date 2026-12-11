@@ -1,0 +1,30 @@
+From: Feedback Loop <fbl@isp.example.org>
+To: abuse@example.com
+Subject: Abuse report
+MIME-Version: 1.0
+Content-Type: multipart/report; report-type=feedback-report; boundary="NAMED"
+
+--NAMED
+Content-Type: text/plain
+
+Abuse report.
+
+--NAMED
+Content-Type: message/feedback-report
+
+Feedback-Type: fraud
+User-Agent: ExampleFBL/2.0
+Version: 1
+Source-IP: 192.0.2.30
+
+--NAMED
+Content-Type: message/rfc822
+
+Return-Path: <bounces+u123@example.com>
+From: "Deals" <deals@example.com>
+To: "Jane Doe" <jane@example.org>
+Subject: Weekly deals
+
+Hi
+
+--NAMED--

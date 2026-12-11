@@ -3,11 +3,18 @@
 return array (
   'output' => 
   array (
+    0 => 
+    array (
+      'recipient' => 'bot@example.net',
+      'status' => '',
+      'action' => 'autoreply',
+      'messages' => NULL,
+    ),
   ),
-  'type' => 'bounce',
-  'action' => '',
+  'type' => 'autoreply',
+  'action' => 'autoreply',
   'status' => '',
-  'recipient' => '',
+  'recipient' => 'bot@example.net',
   'subject' => 'Re: Hello',
   'feedbackType' => '',
   'feedback' => 
@@ -15,7 +22,4 @@ return array (
   ),
   'xHeaderBeacon1' => '',
   'webBeacon1' => NULL,
-  'warnings' => 
-  array (
-  ),
 );
