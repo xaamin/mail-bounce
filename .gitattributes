@@ -9,3 +9,4 @@
 /phpunit.xml.dist export-ignore
 /tests export-ignore
 /CHANGELOG.md export-ignore
+/composer.lock export-ignore
