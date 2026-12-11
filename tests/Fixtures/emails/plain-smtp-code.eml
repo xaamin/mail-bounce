@@ -1,0 +1,7 @@
+Return-Path: <>
+From: postmaster@example.net
+To: sender@example.com
+Subject: Undeliverable mail
+
+<rejected@example.net>
+550 Requested action not taken: mailbox rejected

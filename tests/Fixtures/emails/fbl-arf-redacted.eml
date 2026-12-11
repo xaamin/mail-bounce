@@ -1,0 +1,31 @@
+From: Feedback Loop <fbl@isp.example.org>
+To: abuse@example.com
+Subject: Complaint about message from 192.0.2.25
+MIME-Version: 1.0
+Content-Type: multipart/report; report-type=feedback-report; boundary="RED"
+
+--RED
+Content-Type: text/plain
+
+Abuse report.
+
+--RED
+Content-Type: message/feedback-report
+
+Feedback-Type: abuse
+User-Agent: ExampleFBL/1.0
+Version: 1
+Original-Rcpt-To: redacted@example.org
+Removal-Recipient: real.user@example.org
+Received-Date: Mon, 7 Dec 2026 09:00:00 -0600
+
+--RED
+Content-Type: message/rfc822
+
+From: deals@example.com
+To: redacted@example.org
+Subject: Weekly deals
+
+Hi
+
+--RED--

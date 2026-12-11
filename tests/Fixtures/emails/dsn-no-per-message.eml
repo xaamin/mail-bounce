@@ -1,0 +1,20 @@
+Return-Path: <>
+From: postmaster@mx.example.com
+Subject: Delivery Status Notification (Failure)
+To: sender@example.com
+MIME-Version: 1.0
+Content-Type: multipart/report; report-type=delivery-status; boundary="NOPM"
+
+--NOPM
+Content-Type: text/plain
+
+Delivery has failed to these recipients or groups.
+
+--NOPM
+Content-Type: message/delivery-status
+
+Final-Recipient: rfc822;ghost@example.net
+Action: failed
+Status: 5.1.1
+
+--NOPM--

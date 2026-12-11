@@ -1,0 +1,10 @@
+Return-Path: <>
+From: postmaster@example.net
+To: sender@example.com
+Subject: Returned mail: see transcript for details
+
+The original message was received at Mon, 7 Dec 2026 10:00:00 -0600
+
+   ----- The following addresses had permanent fatal errors -----
+<stuffed@example.net>
+    (reason: Mailbox full)

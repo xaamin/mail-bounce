@@ -1,0 +1,18 @@
+Return-Path: <>
+From: MAILER-DAEMON@qmail.example.com
+To: sender@example.com
+Subject: failure notice
+
+Hi. This is the qmail-send program at qmail.example.com.
+I'm afraid I wasn't able to deliver your message to the following addresses.
+This is a permanent error; I've given up. Sorry it didn't work out.
+
+<nomailbox@example.net>:
+192.0.2.10 does not like recipient.
+Remote host said: 550 sorry, no mailbox here by that name. (#5.7.17)
+Giving up on 192.0.2.10.
+
+--- Below this line is a copy of the message.
+
+From: sender@example.com
+Subject: Hello

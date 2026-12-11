@@ -1,0 +1,23 @@
+Return-path: <>
+X-Failed-Recipients: quota@example.net, nohost@example.org
+Auto-Submitted: auto-replied
+From: Mail Delivery System <Mailer-Daemon@mx.example.com>
+To: sender@example.com
+Subject: Mail delivery failed: returning message to sender
+
+This message was created automatically by mail delivery software.
+
+A message that you sent could not be delivered to one or more of its
+recipients. The following address(es) failed:
+
+  quota@example.net
+    Mailbox quota usage exceeded
+
+  nohost@example.org
+    Unrouteable address
+
+------ This is a copy of the message, including all the headers. ------
+
+From: sender@example.com
+To: quota@example.net, nohost@example.org
+Subject: Hello

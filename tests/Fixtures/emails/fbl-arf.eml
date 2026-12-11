@@ -1,0 +1,37 @@
+Return-Path: <fbl@isp.example.org>
+From: Feedback Loop <fbl@isp.example.org>
+To: abuse@example.com
+Subject: FW: Weekly deals
+Date: Mon, 7 Dec 2026 10:00:00 -0600
+MIME-Version: 1.0
+Content-Type: multipart/report; report-type=feedback-report; boundary="ARF.BOUNDARY"
+
+--ARF.BOUNDARY
+Content-Type: text/plain; charset="US-ASCII"
+
+This is an email abuse report for an email message received from IP 192.0.2.25.
+
+--ARF.BOUNDARY
+Content-Type: message/feedback-report
+
+Feedback-Type: abuse
+User-Agent: ExampleFBL/1.0
+Version: 1
+Original-Mail-From: <bounces@example.com>
+Original-Rcpt-To: <complainer@example.org>
+Arrival-Date: Mon, 7 Dec 2026 09:00:00 -0600
+Source-IP: 192.0.2.25
+Reported-Domain: example.com
+
+--ARF.BOUNDARY
+Content-Type: message/rfc822
+
+Return-Path: <bounces@example.com>
+From: Deals <deals@example.com>
+To: complainer@example.org
+Subject: Weekly deals
+X-Campaign-Id: cmp-42
+
+Buy now <img src="http://track.example.com/open.php?u=user-777">
+
+--ARF.BOUNDARY--

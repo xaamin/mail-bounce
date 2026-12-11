@@ -1,0 +1,22 @@
+From: staff@hotmail.example.com
+To: fbl@example.com
+Subject: Weekly deals
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="HOT"
+
+--HOT
+X-HmXmrOriginalRecipient: hotuser@hotmail.example.com
+X-SID-PRA: deals@example.com
+Date: Mon, 7 Dec 2026 09:00:00 -0600
+From: deals@example.com
+To: hotuser@hotmail.example.com
+Subject: Weekly deals
+
+Body
+
+--HOT
+Content-Type: text/plain
+
+Second part
+
+--HOT--

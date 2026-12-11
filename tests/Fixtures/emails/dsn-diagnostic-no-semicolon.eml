@@ -1,0 +1,23 @@
+Return-Path: <>
+From: MAILER-DAEMON@mx.example.com
+Subject: Undelivered Mail Returned to Sender
+To: sender@example.com
+MIME-Version: 1.0
+Content-Type: multipart/report; report-type=delivery-status; boundary="NOSEMI"
+
+--NOSEMI
+Content-Type: text/plain
+
+Delivery failed.
+
+--NOSEMI
+Content-Type: message/delivery-status
+
+Reporting-MTA: mx.example.com
+
+Final-Recipient: rfc822; odd@example.net
+Action: failed
+Status: 5.1.1
+Diagnostic-Code: 550 5.1.1 User unknown
+
+--NOSEMI--

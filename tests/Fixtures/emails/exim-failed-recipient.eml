@@ -1,0 +1,27 @@
+Return-path: <>
+Received: from mail by mx.example.com with local (Exim 4.97)
+	id 1tABCD-0001; Mon, 07 Dec 2026 10:00:00 +0000
+X-Failed-Recipients: missing@example.net
+Auto-Submitted: auto-replied
+From: Mail Delivery System <Mailer-Daemon@mx.example.com>
+To: sender@example.com
+Subject: Mail delivery failed: returning message to sender
+Message-Id: <E1tABCD-0001@mx.example.com>
+Date: Mon, 07 Dec 2026 10:00:00 +0000
+
+This message was created automatically by mail delivery software.
+
+A message that you sent could not be delivered to one or more of its
+recipients. This is a permanent error. The following address(es) failed:
+
+  missing@example.net
+    host mx.example.net [192.0.2.10]
+    SMTP error from remote mail server after RCPT TO:<missing@example.net>:
+    550 5.1.1 <missing@example.net>: Recipient address rejected: User unknown
+
+------ This is a copy of the message, including all the headers. ------
+
+Return-path: <sender@example.com>
+From: sender@example.com
+To: missing@example.net
+Subject: Hello

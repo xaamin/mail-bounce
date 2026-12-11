@@ -1,0 +1,9 @@
+Return-Path: <>
+From: MAILER-DAEMON@yahoo.example.com
+To: sender@example.com
+Subject: Failure Notice
+
+Sorry, we were unable to deliver your message to the following address.
+
+<gone@example.net>:
+554: delivery error: dd This user doesn't have a example.net account (gone@example.net) [0] - mta1.example.net

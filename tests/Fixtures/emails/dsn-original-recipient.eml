@@ -1,0 +1,24 @@
+Return-Path: <>
+From: MAILER-DAEMON@mx.example.com
+Subject: Undelivered Mail Returned to Sender
+To: sender@example.com
+MIME-Version: 1.0
+Content-Type: multipart/report; report-type=delivery-status; boundary="ORIG"
+
+--ORIG
+Content-Type: text/plain
+
+Delivery failed.
+
+--ORIG
+Content-Type: message/delivery-status
+
+Reporting-MTA: dns; mx.example.com
+
+Final-Recipient: rfc822; mailbox@internal.example.net
+Original-Recipient: rfc822; alias@example.net
+Action: failed
+Status: 5.1.1
+Diagnostic-Code: smtp; 550 5.1.1 No such user
+
+--ORIG--
