@@ -1,0 +1,40 @@
+{
+    "name": "xaamin/mail-bounce",
+    "description": "Bounce, feedback loop (ARF) and auto-reply email parser",
+    "keywords": ["bounce", "dsn", "email", "arf", "feedback-loop", "autoreply", "mail"],
+    "type": "library",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Benjamín Martínez Mateos",
+            "email": "xaamin@outlook.com"
+        }
+    ],
+    "autoload": {
+        "psr-4": {
+            "Xaamin\\MailBounce\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Xaamin\\MailBounce\\Tests\\": "tests/"
+        }
+    },
+    "require": {
+        "php": ">=8.1",
+        "ext-iconv": "*"
+    },
+    "require-dev": {
+        "pestphp/pest": "^5.3",
+        "phpstan/phpstan": "^2.1",
+        "squizlabs/php_codesniffer": "^3.8"
+    },
+    "config": {
+        "allow-plugins": {
+            "pestphp/pest-plugin": true
+        }
+    },
+    "scripts": {
+        "test": "pest"
+    }
+}
